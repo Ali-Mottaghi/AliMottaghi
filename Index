@@ -1,12 +1,282 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ali Motaghi</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Video Editor Portfolio</title>
+  <meta name="description" content="Content & Video Editor portfolio — showreel, videos, posters, experience, and contact." />
+  <style>
+    :root{
+      --bg:#0b0f14; --panel:#0f1620; --text:#e8eef6; --muted:#a9b6c7;
+      --line:rgba(255,255,255,.08); --accent:#7dd3fc; --accent2:#a78bfa;
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 800px at 70% 10%, rgba(167,139,250,.18), transparent 60%),
+                  radial-gradient(1000px 700px at 20% 0%, rgba(125,211,252,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text); line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1100px; margin:0 auto; padding:28px 18px 70px}
+    header{
+      display:flex; gap:18px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;
+      padding:18px; border:1px solid var(--line); background:rgba(15,22,32,.75); backdrop-filter: blur(10px);
+      border-radius:var(--radius);
+    }
+    .title h1{margin:0; font-size:28px; letter-spacing:.2px}
+    .title p{margin:6px 0 0; color:var(--muted)}
+    .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .chip{
+      padding:6px 10px; border:1px solid var(--line); border-radius:999px;
+      color:var(--muted); font-size:12px; background:rgba(255,255,255,.02)
+    }
+    .actions{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      padding:10px 12px; border:1px solid var(--line); border-radius:12px;
+      background:rgba(255,255,255,.03); color:var(--text); font-weight:600; font-size:14px;
+      transition:.15s transform, .15s background;
+    }
+    .btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.06)}
+    .btn.primary{border-color:rgba(125,211,252,.35)}
+    nav{
+      margin:18px 0 0;
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    nav a{
+      padding:9px 11px; border:1px solid var(--line); border-radius:999px;
+      color:var(--muted); font-size:13px; background:rgba(255,255,255,.02)
+    }
+    nav a:hover{color:var(--text)}
+    .grid{display:grid; gap:14px; margin-top:18px}
+    @media(min-width:900px){ .grid{grid-template-columns: 1.2fr .8fr} }
+    section{
+      border:1px solid var(--line); background:rgba(15,22,32,.65); backdrop-filter: blur(10px);
+      border-radius:var(--radius); padding:18px;
+    }
+    h2{margin:0 0 10px; font-size:18px}
+    .muted{color:var(--muted)}
+    .kpi{display:flex; gap:12px; flex-wrap:wrap; margin-top:10px}
+    .kpi .box{
+      padding:10px 12px; border:1px solid var(--line); border-radius:14px;
+      background:rgba(255,255,255,.02); min-width:160px;
+    }
+    .kpi .box b{display:block; font-size:14px}
+    .kpi .box span{color:var(--muted); font-size:12px}
+    .cards{display:grid; gap:12px}
+    @media(min-width:700px){ .cards{grid-template-columns: 1fr 1fr} }
+    .card{
+      border:1px solid var(--line); border-radius:16px; overflow:hidden;
+      background:rgba(255,255,255,.02);
+    }
+    .thumb{
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, rgba(125,211,252,.12), rgba(167,139,250,.10));
+      display:flex; align-items:center; justify-content:center;
+      color:rgba(232,238,246,.7); font-weight:700; letter-spacing:.2px;
+      text-align:center; padding:12px;
+    }
+    .card .body{padding:12px}
+    .card .body b{display:block}
+    .card .body p{margin:6px 0 0; color:var(--muted); font-size:13px}
+    .tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:10px}
+    .tag{font-size:11px; color:var(--muted); border:1px solid var(--line); padding:4px 8px; border-radius:999px}
+    .timeline{display:grid; gap:10px}
+    .job{
+      border:1px solid var(--line); border-radius:16px; padding:12px; background:rgba(255,255,255,.02)
+    }
+    .job .top{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
+    .job .top b{font-size:14px}
+    .job .top span{color:var(--muted); font-size:12px}
+    ul{margin:8px 0 0 18px; color:var(--muted)}
+    .note{border:1px dashed rgba(125,211,252,.35); background:rgba(125,211,252,.05); padding:12px; border-radius:14px}
+    .small{font-size:12px}
+    .hr{height:1px; background:var(--line); margin:14px 0}
+    footer{margin-top:18px; color:var(--muted); text-align:center; font-size:12px}
+  </style>
 </head>
-<body style="font-family: Arial; background:#0b0f14; color:#e8eef6; padding:30px;">
-  <h1>سلام! سایت من بالا اومد ✅</h1>
-  <p>Ali Motaghi — Content & Video Editor</p>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Content & Video Editor</h1>
+        <p>Tehran, Iran • Open to Remote</p>
+
+        <div class="chips">
+          <span class="chip">Adobe Premiere Pro</span>
+          <span class="chip">After Effects</span>
+          <span class="chip">Color + Audio Finishing</span>
+          <span class="chip">YouTube (Long/Short)</span>
+          <span class="chip">Posters & Thumbnails</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn primary" href="#work">View Work</a>
+        <a class="btn" href="#contact">Contact</a>
+        <a class="btn" href="mailto:mottaghi.ali1997@gmail.com">Email</a>
+      </div>
+
+      <nav>
+        <a href="#showreel">Showreel</a>
+        <a href="#videos">Videos</a>
+        <a href="#posters">Posters</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section id="showreel">
+        <h2>Showreel</h2>
+        <p class="muted">Replace the embed link with your YouTube/Vimeo showreel.</p>
+
+        <div class="note small">
+          Put your video ID in the link below: <b>youtube.com/embed/VIDEO_ID</b>
+        </div>
+
+        <div class="hr"></div>
+
+        <div style="border:1px solid var(--line); border-radius:16px; overflow:hidden; background:rgba(255,255,255,.02)">
+          <div style="position:relative; padding-top:56.25%;">
+            <iframe
+              title="Showreel"
+              src="https://www.youtube.com/embed/VIDEO_ID_HERE"
+              style="position:absolute; inset:0; width:100%; height:100%; border:0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>About</h2>
+        <p class="muted">
+          I’m a Content & Video Editor specializing in YouTube long-form and short-form editing, motion graphics,
+          and polished post-production. I deliver platform-ready videos with strong pacing, clear storytelling,
+          balanced color and audio, and retention-focused optimization for YouTube and social platforms.
+        </p>
+
+        <div class="kpi">
+          <div class="box"><b>Weekly output</b><span>1–2 videos</span></div>
+          <div class="box"><b>Platforms</b><span>YouTube • TikTok • Instagram</span></div>
+          <div class="box"><b>Tools</b><span>Premiere • AE • CapCut • Canva</span></div>
+        </div>
+      </section>
+    </div>
+
+    <section id="work" style="margin-top:14px">
+      <h2 id="videos">Videos</h2>
+      <p class="muted">Add your best projects (short films, YouTube episodes, social clips).</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="thumb">Project Thumbnail</div>
+          <div class="body">
+            <b>Project Title — Short Film / YouTube Episode</b>
+            <p>1–2 lines: what you did, your role, and what makes this edit strong.</p>
+            <div class="tags">
+              <span class="tag">Premiere Pro</span><span class="tag">Pacing</span><span class="tag">Sound Cleanup</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="thumb">Project Thumbnail</div>
+          <div class="body">
+            <b>Project Title — Social Clip / Teaser</b>
+            <p>Platform-specific cuts, motion text, captions, and retention-focused editing.</p>
+            <div class="tags">
+              <span class="tag">After Effects</span><span class="tag">Motion Text</span><span class="tag">Short-form</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="posters" style="margin-top:14px">
+      <h2>Posters & Design</h2>
+      <p class="muted">Show posters, banners, thumbnails, and promotional artwork.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="thumb">Poster Image</div>
+          <div class="body">
+            <b>Poster / Campaign Title</b>
+            <p>Context + tools used (Photoshop/Canva) + goal (branding, clarity, engagement).</p>
+            <div class="tags">
+              <span class="tag">Photoshop</span><span class="tag">Branding</span><span class="tag">Campaign</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="thumb">Poster Image</div>
+          <div class="body">
+            <b>Thumbnail / Banner</b>
+            <p>Describe the concept and how it supports clicks and brand consistency.</p>
+            <div class="tags">
+              <span class="tag">Canva</span><span class="tag">Thumbnails</span><span class="tag">Social</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" style="margin-top:14px">
+      <h2>Experience</h2>
+
+      <div class="timeline">
+        <div class="job">
+          <div class="top">
+            <b>Content & Video Editor — COMPANY NAME</b>
+            <span>Apr 2024 – Present</span>
+          </div>
+          <ul>
+            <li>Edit and post-produce 1–2 YouTube and short-form videos weekly with consistent pacing and tone.</li>
+            <li>Apply match-cuts, speed ramps, transitions, masking, and text overlays (Premiere, AE, Canva).</li>
+            <li>Color grading, LUTs, dialogue cleanup, and sound balancing for platform-ready exports.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="top">
+            <b>Video Editor & Multimedia Content Specialist — SSO Insurance</b>
+            <span>Jun 2022 – Mar 2024</span>
+          </div>
+          <ul>
+            <li>Produced and edited teasers, event coverage, internal communications, and public campaigns.</li>
+            <li>Designed posters and promotional artwork (Photoshop) to support communication campaigns.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" style="margin-top:14px">
+      <h2>Skills</h2>
+      <p class="muted">
+        Premiere Pro • After Effects • CapCut • Canva • Color Correction/Grading • Dialogue Cleanup • Noise Reduction •
+        Motion Graphics • Templates • File Management • Multi-drive backups • YouTube optimization
+      </p>
+    </section>
+
+    <section id="contact" style="margin-top:14px">
+      <h2>Contact</h2>
+      <p class="muted">For remote projects, editing contracts, or collaboration:</p>
+      <p><b>Email:</b> <a class="btn" href="mailto:mottaghi.ali1997@gmail.com">mottaghi.ali1997@gmail.com</a></p>
+    </section>
+
+    <footer>
+      © <span id="y"></span> • Built with GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
